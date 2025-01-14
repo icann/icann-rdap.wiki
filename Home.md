@@ -7,7 +7,7 @@ This project contains ICANN's open-source implementation of the Registry Data Ac
 * **`icann-rdap-common`**: Library of RDAP data structures.
 * **`icann-rdap-srv`**: Simple, in-memory RDAP server.
 
-# `rdap` Command.
+# `rdap` Command
 
 The `rdap` command is a command-line interface (CLI) client for RDAP.
 
@@ -56,7 +56,7 @@ Here's a summary of the `rdap` command exit codes, based on [`error.rs`](https:/
 | 204 | Domain name error (within `RdapClient`) | User Error |
 | 250 | Poison error (internal to rdap client) | Internal Error |
 
-# `rdap-test` Command.
+# `rdap-test` Command
 
 The `rdap-test` command is a command-line interface (CLI) testing utility. The purpose of this command is to help
 RDAP service operators improve their services. This command does not cover all issues with RDAP and is intended as
