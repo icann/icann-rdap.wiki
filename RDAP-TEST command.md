@@ -22,6 +22,10 @@ the tests for finding of authoritative RDAP services.
 * brief: `rdap-test -h`
 * extended: `rdap-test --help`
 
+## Installation
+
+See these [installation instructions](home#installation).
+
 ## Exit Codes
 
 | Exit Code | Description                                       | Category          |
@@ -73,7 +77,7 @@ Unlike the `rdap` command, no explicit base URL can be specified.
 
 ## Caching
 
-The `rdap-test` command will cache IANA bootstrap files, but does not caching of RDAP responses.
+The `rdap-test` command will cache IANA bootstrap files, but does no caching of RDAP responses.
 
 ## Logging
 
@@ -89,21 +93,23 @@ to modify this behavior:
 * `-K` or `RDAP_TEST_ALLOW_INVALID_HOST_NAMES` : Allows HTTPS connections in which the host name does not match the certificate.
 * `-I` or `RDAP_TEST_ALLOW_INVALID_CERTIFICATES` : Allows HTTPS connections in which the TLS certificate is invalid.
 
-## Retries
+## Retries and Timeouts
 
-By default, the `rdap-test` command will retry queries if given an HTTP 429 response. The following arguments and environmental variables
+By default, the client will retry queries if given an HTTP 429 response. The following arguments and environmental variables
 can be used to modify this behavior:
 
-* `--max-retries` or `RDAP_TEST_MAX_RETRIES`: Number of retries to attempt. Default is 1.
-* `--max-retry-secs` or `RDAP_TEST_MAX_RETRY_SECS`: Maximum number of seconds to wait before a retry if the `retry-after` value is greater.
-* `--def-retry-secs` or `RDAP_TEST_DEF_RETRY_SECS`: Default number of secons to wait before a retry if no `retry-after` value is provided by the server.
+* `--max-retries` or `RDAP_MAX_RETRIES`: Number of retries to attempt. Default is 1.
+* `--max-retry-secs` or `RDAP_MAX_RETRY_SECS`: Maximum number of seconds to wait before a retry if the `retry-after` value is greater.
+* `--def-retry-secs` or `RDAP_DEF_RETRY_SECS`: Default number of seconds to wait before a retry if no `retry-after` value is provided by the server.
+
+The `--timeout-secs` argument determines the total time the client will wait for an answer.
 
 ## Configuration
 
-The `rdap-test` command uses the same configuration techniques and file as the `rdap` command. However,
-environment variables are `RDAP_TEST_XXXX` intead of `RDAP_XXXX` (where XXXX is a specific variable).
+The `rdap-test` command uses the same configuration techniques and file as the [`rdap`](rdap-command#configuration) command. However,
+environment variables are `RDAP_TEST_XXXX` instead of `RDAP_XXXX` (where XXXX is a specific variable).
 
 ## Resetting
 
-Use the `rdap` command `--reset` argument to reset all configuration and state. This will remove the IANA caches and
+Use the [`rdap`](rdap-command) command `--reset` argument to reset all configuration and state. This will remove the IANA caches and
 reset the `rdap.env` file (see above) to the default.

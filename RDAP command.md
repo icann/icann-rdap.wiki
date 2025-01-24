@@ -16,6 +16,10 @@ The `rdap` command is a command-line interface (CLI) client for RDAP.
 * brief: `rdap -h`
 * extended: `rdap --help`
 
+## Installation
+
+See these [installation instructions](home#installation).
+
 ## Exit Codes
 
 Here's a summary of the `rdap` command exit codes, based on [`error.rs`](https://github.com/icann/icann-rdap/blob/main/icann-rdap-cli/src/bin/rdap/error.rs):
@@ -77,21 +81,28 @@ You can explicitly control this behavior using the `-O` command argument or the 
 ## Directing Queries To A Specific Server
 
 By default, the client will use the RDAP bootstrap files provided by IANA to determine the authoritative server
-for the information being requested. These IANA files have the "base URLs" for the RDAP servers.
+for the information being requested. These IANA files have the "base URLs" for the RDAP servers. This is a process
+known as "bootstrapping".
 
 You can override this behavior by either specifying a base "object tag" from the IANA object tags registry or with
-an explicit URL.
+an explicit URL (e.g. `rdap https://foo.example/ip/10.0.0.0`).
 
 An object tag can be specified with the `-b` command argument or the `RDAP_BASE` environment variable (see below).
 For example, `-b arin` will direct the client to find the ARIN server in the RDAP object tag registry.
 
 An explicit base URL can be specified using the `-B` command or the `RDAP_BASE_URL` environment variable.
 
+Two additional arguments are provided to assist with bootstrapping:
+* `--tld-lookup` - Specifies where to send queries for TLDs such as ".com". This defaults to IANA.
+* `--inr-backup-bootstrap` - Specifies where to send queries for IP addresses and ASNs should normal bootstrapping not yield an answer. This defaults to ARIN.
+
 ## Caching
 
 By default, the client will cache data based on the request URL and "self" links provided in the RDAP results.
 
 This can be turned off with the `-N` command parameter or by setting the `RDAP_NO_CACHE` environment variable to "true".
+
+The `--max-cache-age` argument controls the maximum amount of time items are left in the cache.
 
 ## Logging
 
@@ -107,14 +118,35 @@ to modify this behavior:
 * `-K` or `RDAP_ALLOW_INVALID_HOST_NAMES` : Allows HTTPS connections in which the host name does not match the certificate.
 * `-I` or `RDAP_ALLOW_INVALID_CERTIFICATES` : Allows HTTPS connections in which the TLS certificate is invalid.
 
-## Retries
+## Retries and Timeouts
 
 By default, the client will retry queries if given an HTTP 429 response. The following arguments and environmental variables
 can be used to modify this behavior:
 
 * `--max-retries` or `RDAP_MAX_RETRIES`: Number of retries to attempt. Default is 1.
 * `--max-retry-secs` or `RDAP_MAX_RETRY_SECS`: Maximum number of seconds to wait before a retry if the `retry-after` value is greater.
-* `--def-retry-secs` or `RDAP_DEF_RETRY_SECS`: Default number of secons to wait before a retry if no `retry-after` value is provided by the server.
+* `--def-retry-secs` or `RDAP_DEF_RETRY_SECS`: Default number of seconds to wait before a retry if no `retry-after` value is provided by the server.
+
+The `--timeout-secs` argument determines the total time the client will wait for an answer.
+
+## Conformance Checks
+
+Some specification conformance checks are done by this client. Each conformance check is assigned a number. These numerical values
+may be found [here](https://docs.rs/icann-rdap-common/0.0.20/icann_rdap_common/check/enum.Check.html). Additionally, each check is
+classified into one of the following classes:
+
+* Informational
+* Specification Note
+* Standards Warning
+* Standards Error
+* Cidr0 Extension Error
+* ICANN Extension Error
+
+The `--error-on-checks` argument will cause the client to exit with a non-zero exit code (see above) if one of these errors
+is detected. This may be useful for certain scripting purposes.
+
+The `--check-type` argument may be used to specify which types of checks will be evaluating when the `--error-on-checks` argument
+causes a non-zero exit code.
 
 ## Configuration
 
