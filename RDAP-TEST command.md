@@ -1,0 +1,109 @@
+# The `rdap-test` Command
+
+The `rdap-test` command is a command-line interface (CLI) testing utility. The purpose of this command is to help
+RDAP service operators improve their services. This command does not cover all issues with RDAP and is intended as
+yet another tool to help improve RDAP. This command is not a substitute for more comprehensive tools such the
+[ICANN RDAP Conformance Tool](https://github.com/icann/rdap-conformance-tool).
+
+The `rdap-test` command can directly output JSON and has a set of exit codes making it easy to integrate into CI/CD pipelines
+and other software development practices. This command can also use RDAP bootstrapping, including referral chasing, enabling
+the tests for finding of authoritative RDAP services.
+
+## Basic Queries
+
+* Domain: `rdap-test icann.org`
+* Domain @ registrar: `rdap-test -r icann.org`
+* Expect gTLD conformance: `rdap-test -g gtld icann.org`
+* URL: `rdap-test https://rdap.iana.org/domain/com`
+* JSON format: `rdap-test -O json icann.org`
+
+## Command Help
+
+* brief: `rdap-test -h`
+* extended: `rdap-test --help`
+
+## Exit Codes
+
+| Exit Code | Description                                       | Category          |
+| --------- | ------------------------------------------------- | ---------------- |
+| 0         | Success                                          | Success          |
+| 1         | Tests completed with execution errors.          | Test Failure     |
+| 2         | Tests completed, warning checks found.           | Test Warning     |
+| 3         | Tests completed, error checks found.             | Test Failure     |
+| 10        | Internal error related to terminal display (termimad) | Internal Error   |
+| 40        | I/O Error or Test Execution Error                  | I/O Error        |
+| 42        | RDAP Client Error - Client                      | RDAP Client Error |
+| 43        | RDAP Client Error - I/O                          | RDAP Client Error |
+| 60        | RDAP Client Error - Response                     | RDAP Client Error |
+| 62        | RDAP Client Error - Parsing Error                 | RDAP Client Error |
+| 63        | RDAP Client Error - JSON                         | RDAP Client Error |
+| 70        | RDAP Client Error - Bootstrap Unavailable        | RDAP Client Error |
+| 71        | RDAP Client Error - Bootstrap Error              | RDAP Client Error |
+| 72        | RDAP Client Error - IANA Response                | RDAP Client Error |
+| 100       | JSON error                                        | RDAP Error       |
+| 101       | IANA error                                        | RDAP Error       |
+| 102       | Invalid IANA bootstrap file                      | RDAP Error       |
+| 103       | Bootstrap not found                               | RDAP Error       |
+| 104       | No registrar found                                | RDAP Error       |
+| 105       | No registry found                                 | RDAP Error       |
+| 200       | Unknown output type                               | User Error       |
+| 202       | RDAP Client Error - Invalid Query Value           | RDAP Client Error |
+| 203       | RDAP Client Error - Ambiguous Query Type         | RDAP Client Error |
+| 204       | RDAP Client Error - Domain Name Error             | RDAP Client Error |
+| 250       | RDAP Client Error - Internal Poison Error        | RDAP Client Error |
+
+## Paging Output
+
+Unlike the `rdap` command, the `rdap-test` command does not page output.
+
+## Output Format
+
+By default, this command will attempt to determine the output format of the information. If it determines the shell
+is interactive, output will be in `rendered-markdown`. Otherwise, the output will be JSON.
+
+You can explicitly control this behavior using the `-O` command argument or the `RDAP_TEST_OUTPUT` environment variable
+(see below).
+
+## Directing Queries To A Specific Server
+
+The `rdap-test` command will use the RDAP bootstrap files provided by IANA to determine the authoritative server
+for the information being requested. These IANA files have the "base URLs" for the RDAP servers.
+
+Unlike the `rdap` command, no explicit base URL can be specified.
+
+## Caching
+
+The `rdap-test` command will cache IANA bootstrap files, but does not caching of RDAP responses.
+
+## Logging
+
+The `rdap-test` command logs errors, warning, and other information on its processing. This can be controlled with the
+`--log-level` command argument or the `RDAP_TEST_LOG` environment variable.
+
+## Secure Connections
+
+By default, the `rdap-test` command will use secure connections. The following arguments and environment variables can be used
+to modify this behavior:
+
+* `-T` or `RDAP_TEST_ALLOW_HTTP` : RDAP servers should be using HTTPS. When given or set to true, HTTP will be allowed.
+* `-K` or `RDAP_TEST_ALLOW_INVALID_HOST_NAMES` : Allows HTTPS connections in which the host name does not match the certificate.
+* `-I` or `RDAP_TEST_ALLOW_INVALID_CERTIFICATES` : Allows HTTPS connections in which the TLS certificate is invalid.
+
+## Retries
+
+By default, the `rdap-test` command will retry queries if given an HTTP 429 response. The following arguments and environmental variables
+can be used to modify this behavior:
+
+* `--max-retries` or `RDAP_TEST_MAX_RETRIES`: Number of retries to attempt. Default is 1.
+* `--max-retry-secs` or `RDAP_TEST_MAX_RETRY_SECS`: Maximum number of seconds to wait before a retry if the `retry-after` value is greater.
+* `--def-retry-secs` or `RDAP_TEST_DEF_RETRY_SECS`: Default number of secons to wait before a retry if no `retry-after` value is provided by the server.
+
+## Configuration
+
+The `rdap-test` command uses the same configuration techniques and file as the `rdap` command. However,
+environment variables are `RDAP_TEST_XXXX` intead of `RDAP_XXXX` (where XXXX is a specific variable).
+
+## Resetting
+
+Use the `rdap` command `--reset` argument to reset all configuration and state. This will remove the IANA caches and
+reset the `rdap.env` file (see above) to the default.
