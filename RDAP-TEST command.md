@@ -58,6 +58,22 @@ See these [installation instructions](home#installation).
 | 204       | RDAP Client Error - Domain Name Error             | RDAP Client Error |
 | 250       | RDAP Client Error - Internal Poison Error        | RDAP Client Error |
 
+## Test Controls
+
+The following arguments may be used to control the behavior of tests:
+
+* `--skip-v4` - Skip v4 tests.
+* `--skip-v6` - Skip v6 tests.
+* `--skip-origin` - Skip tests using the HTTP "origin" header.
+* `--origin-value` - Set the "origin" header value.
+* `--one-addr` - Only test one address.
+
+## Redirects and Referrals
+
+To test domain registrars and other RDAP serves that are found via referrals, use the `--referral` or `-r` argument.
+
+By default, this command does not follow HTTP redirects unless the `--follow-redirects` argument is given.
+
 ## Conformance Checks
 
 Some specification conformance checks are done by this client. Each conformance check is assigned a number. These numerical values
@@ -72,6 +88,17 @@ classified into one of the following classes:
 * ICANN Extension Error
 
 The `--check-type` argument may be used to specify which types of checks will be used in reporting errors.
+
+## Checking RDAP Extensions
+
+This command can require the explicit presence of RDAP extensions when performing checks. This is controlled with
+the following arguments:
+
+*  `-e` or `--expect-extensions` - specifies the extension identifier
+*  `-g` or `--expect-group` - specifies an extension group. Group values are "gtld", "nro" and "nro-asn".
+
+By default, this command will issue a Standards Error check if an extension is found that is not registered with the IANA.
+This check may be suppressed using the `-E` or `--allow-unregistered-extensions` argument.
 
 ## Paging Output
 
