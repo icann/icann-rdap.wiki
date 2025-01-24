@@ -1,6 +1,9 @@
 # The `rdap` Command
 
-The `rdap` command is a command-line interface (CLI) client for RDAP.
+The `rdap` command is a full-featured, command-line interface (CLI) client for RDAP.
+It supports RDAP bootstrapping, caching, different output formats, and many more features.
+
+![Example RDAP Command](images/rdap_command.png)
 
 ## Basic Queries
 

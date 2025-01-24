@@ -9,6 +9,8 @@ The `rdap-test` command can directly output JSON and has a set of exit codes mak
 and other software development practices. This command can also use RDAP bootstrapping, including referral chasing, enabling
 the tests for finding of authoritative RDAP services.
 
+![Example rdap-test command](images/rdap-test_command.png)
+
 ## Basic Queries
 
 * Domain: `rdap-test icann.org`
@@ -55,6 +57,21 @@ See these [installation instructions](home#installation).
 | 203       | RDAP Client Error - Ambiguous Query Type         | RDAP Client Error |
 | 204       | RDAP Client Error - Domain Name Error             | RDAP Client Error |
 | 250       | RDAP Client Error - Internal Poison Error        | RDAP Client Error |
+
+## Conformance Checks
+
+Some specification conformance checks are done by this client. Each conformance check is assigned a number. These numerical values
+may be found [here](https://docs.rs/icann-rdap-common/0.0.20/icann_rdap_common/check/enum.Check.html). Additionally, each check is
+classified into one of the following classes:
+
+* Informational
+* Specification Note
+* Standards Warning
+* Standards Error
+* Cidr0 Extension Error
+* ICANN Extension Error
+
+The `--check-type` argument may be used to specify which types of checks will be used in reporting errors.
 
 ## Paging Output
 
@@ -111,5 +128,5 @@ environment variables are `RDAP_TEST_XXXX` instead of `RDAP_XXXX` (where XXXX is
 
 ## Resetting
 
-Use the [`rdap`](rdap-command) command `--reset` argument to reset all configuration and state. This will remove the IANA caches and
+Use the [`rdap`](rdap-command#resetting) command `--reset` argument to reset all configuration and state. This will remove the IANA caches and
 reset the `rdap.env` file (see above) to the default.
