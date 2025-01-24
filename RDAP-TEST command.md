@@ -148,6 +148,11 @@ can be used to modify this behavior:
 
 The `--timeout-secs` argument determines the total time the client will wait for an answer.
 
+## DNS Resolver
+
+By default, this command will use the public DNS resolver at 8.8.8.8 port 53 to determine the set of RDAP endpoints to test.
+To change this value, use the `--dns-resolver` argument.
+
 ## Configuration
 
 The `rdap-test` command uses the same configuration techniques and file as the [`rdap`](rdap-command#configuration) command. However,
