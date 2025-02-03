@@ -27,7 +27,7 @@ page.
 
 For non-Debian-based Linux, compiling from crates.io or source (both are easy) is recommended to avoid issues with dynamic linking to OpenSSL.
 
-### Compiling from crates.io
+## Compiling from crates.io
 
 If you have [Rust](https://www.rust-lang.org/) installed on your system, then compiling from source is
 very straightforward. If you do not have Rust installed on your system, it is usually very easy to do:
