@@ -9,7 +9,17 @@ This project contains ICANN's open-source implementation of the Registry Data Ac
 
 # Installation
 
-### Pre-Built Binaries
+## Homebrew
+
+If you are a user of Homebrew, the `rdap` and `rdap-test` commands are available in the Homebrew core tap (the server cannot be installed with this method).
+
+To install:
+
+```
+brew install icann-rdap
+```
+
+## Pre-Built Binaries
 
 Pre-built binaries are available for most mainstream systems: x86_64 and Arm 64bit for Linux GNU systems, x86_64 and Arm 64bit
 macOS, and x86_64 for Windows. You may find the pre-built binaries on the [Releases](https://github.com/icann/icann-rdap/releases)
@@ -31,7 +41,7 @@ For macOS and Windows, the native TLS libraries are used, and there are no steps
 
 To build and install: `cargo install icann-rdap-cli`.
 
-### Compiling from Source
+## Compiling from Source
 
 If you have [Rust](https://www.rust-lang.org/) installed on your system, then compiling from source is
 very straightforward. If you do not have Rust installed on your system, it is usually very easy to do:
