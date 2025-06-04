@@ -7,12 +7,15 @@ It supports RDAP bootstrapping, caching, different output formats, and many more
 
 ## Basic Queries
 
-* Domain: `rdap example.com`
+* Domain: `rdap icann.org`
+  * Just the registrar: `rdap -p registrar icann.org`
+  * Just the registrar and the json: `rdap -O pretty-json -p registrar icann.org`
 * TLD: `rdap .com`
 * IP Address: `rdap 192.0.2.1`
 * CIDR: `rdap 10/8`
 * ASN: `rdap as64496`
 * URL: `rdap https://rdap.iana.org/domain/com`
+  * The RDAP URLs: `rdap -O url icann.org`
 
 ## Command Help
 
