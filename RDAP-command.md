@@ -55,6 +55,8 @@ Here's a summary of the `rdap` command exit codes, based on [`error.rs`](https:/
 | 202 | Invalid query value (within `RdapClient`) | User Error |
 | 203 | Ambiguous query type (within `RdapClient`) | User Error |
 | 204 | Domain name error (within `RdapClient`) | User Error |
+| 205 | gTLD Whois output not valid | User Error |
+| 206 | HTTPS not specified | User Error |
 | 250 | Poison error (internal to rdap client) | Internal Error |
 
 ## Paging Output
