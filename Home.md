@@ -1,3 +1,8 @@
+
+***
+⚠️ This is now legacy documentation. Please see the new [online user's manual](https://icann.github.io/icann-rdap/).
+***
+
 This project contains ICANN's open-source implementation of the Registry Data Access Protocol (RDAP).  It includes four Rust packages (crates):
 
 * **`icann-rdap-cli`**: Command-line interface client.
